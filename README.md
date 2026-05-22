@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🥪 Le Croque — Table Ordering App
 
-## Getting Started
+A mobile-first ordering system for croque-monsieur fundraising events.
 
-First, run the development server:
+## Quick Start
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 1. Supabase Setup
+1. Create a free project at https://app.supabase.com
+2. Go to **SQL Editor → New query**, paste & run `supabase/schema.sql`
+3. Go to **Database → Replication** and toggle ON the `orders` table
+4. Copy your **Project URL** and **anon public key** from Settings → API
+
+### 2. Configure Environment
+Edit `.env.local`:
+```
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key_here
+ADMIN_PASSWORD=your_secret_password
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Run Locally
+```bash
+npm run dev
+```
+- Client ordering: http://localhost:3000/order?table=5
+- Admin dashboard: http://localhost:3000/admin  (password from .env.local)
+- QR code builder: http://localhost:3000/qr
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Deploy to Vercel
+```bash
+npx vercel --prod
+```
+Add the 3 environment variables in Vercel → Project Settings → Environment Variables.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 5. Generate Print-Ready QR Codes
+```bash
+BASE_URL=https://your-app.vercel.app/order NUM_TABLES=10 node scripts/generate-qr-files.js
+```
+PNG files appear in `qr-codes/`. Print and laminate for each table.
 
-## Learn More
+## Routes
+| Route | Who uses it |
+|-------|-------------|
+| `/order?table=N` | Customers (via QR code) |
+| `/admin` | Kitchen / bar staff |
+| `/qr` | You (to generate codes) |
+| `/login` | Admin login |
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Stack
+- **Next.js 14** (App Router)
+- **Supabase** (PostgreSQL + Realtime)
+- **Tailwind CSS**
+- **Vercel** (hosting)
