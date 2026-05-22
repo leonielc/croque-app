@@ -61,7 +61,7 @@ function OrderForm() {
 
       <h1 className="font-display text-4xl leading-tight mb-2">What would you<br />like?</h1>
       <p className="text-base mb-10" style={{ color: 'var(--char-soft)' }}>
-        Fresh croque-monsieurs, hot from the kitchen.
+        Fresh croque-monsieur, hot from the kitchen.
       </p>
 
       {/* Food card */}
@@ -71,7 +71,7 @@ function OrderForm() {
                style={{ background: 'var(--toast-light)' }}>🥪</div>
           <div>
             <p className="font-display text-xl">Croque-Monsieur</p>
-            <p className="text-sm" style={{ color: 'var(--char-soft)' }}>Ham &amp; béchamel grilled sandwich</p>
+            <p className="text-sm" style={{ color: 'var(--char-soft)' }}>Delicious affordable croque-monsieur</p>
           </div>
         </div>
         {/* Qty control */}
@@ -102,7 +102,7 @@ function OrderForm() {
         onChange={e => setName(e.target.value)}
         onKeyDown={e => e.key === 'Enter' && placeOrder()}
         placeholder="e.g. Marie"
-        className="w-full px-5 py-4 rounded-2xl text-lg outline-none transition-all"
+        className="w-full px-5 py-7 rounded-2xl text-2xl outline-none transition-all"
         style={{
           border: error ? '1.5px solid #E24B4A' : '1.5px solid rgba(44,31,14,0.15)',
           background: 'white',
@@ -117,7 +117,7 @@ function OrderForm() {
       <button
         onClick={placeOrder}
         disabled={loading}
-        className="w-full py-5 rounded-2xl text-lg font-semibold text-white mt-6 transition-all active:scale-98 disabled:opacity-50"
+        className="w-full py-8 rounded-2xl text-3xl font-semibold text-white mt-6 transition-all active:scale-98 disabled:opacity-50"
         style={{
           background: 'var(--toast)',
           boxShadow: '0 4px 16px rgba(200,136,42,0.35)',
