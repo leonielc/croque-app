@@ -2,10 +2,6 @@
 
 @import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 :root {
   --cream: #FAF7F2;
   --toast: #C8882A;
@@ -26,6 +22,20 @@ body {
 }
 
 .font-display { font-family: 'Playfair Display', serif; }
+
+.order-button { 
+  position: relative;
+  z-index: 10;
+  background: white; 
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  cursor: pointer; /* Default cursor for active buttons */
+}
+
+/* Automatically changes the cursor when the button is disabled */
+.button:disabled {
+  cursor: not-allowed;
+}
 
 @keyframes slideIn {
   from { transform: translateY(-10px); opacity: 0; }

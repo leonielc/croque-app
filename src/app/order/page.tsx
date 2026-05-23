@@ -76,19 +76,25 @@ function OrderForm() {
         </div>
         {/* Qty control */}
         <div className="flex items-center justify-between p-2 rounded-2xl" style={{ background: 'var(--cream)' }}>
-          <button
+        <button
             onClick={() => setQty(q => Math.max(1, q - 1))}
             disabled={qty <= 1}
-            className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:scale-90 disabled:opacity-30"
-            style={{ background: 'white', boxShadow: '0 1px 4px rgba(0,0,0,0.08)', border: 'none', cursor: qty <= 1 ? 'not-allowed' : 'pointer' }}
-          >−</button>
-          <span className="font-display text-4xl" style={{ minWidth: 60, textAlign: 'center' }}>{qty}</span>
-          <button
+            className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:scale-90 disabled:opacity-30"
+        >
+            −
+        </button>
+        
+        <span className="font-display text-4xl leading-none" style={{ minWidth: 60, textAlign: 'center' }}>
+            {qty}
+        </span>
+        
+        <button
             onClick={() => setQty(q => Math.min(20, q + 1))}
             disabled={qty >= 20}
-            className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:scale-90 disabled:opacity-30"
-            style={{ background: 'white', boxShadow: '0 1px 4px rgba(0,0,0,0.08)', border: 'none', cursor: qty >= 20 ? 'not-allowed' : 'pointer' }}
-          >+</button>
+            className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:scale-90 disabled:opacity-30"
+        >
+            +
+        </button>
         </div>
       </div>
 
