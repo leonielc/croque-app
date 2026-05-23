@@ -89,8 +89,8 @@ function OrderForm() {
         </span>
         
         <button
-            onClick={() => setQty(q => Math.min(20, q + 1))}
-            disabled={qty >= 20}
+            onClick={() => setQty(q => Math.min(4, q + 1))}
+            disabled={qty >= 4}
             className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:scale-90 disabled:opacity-30"
         >
             +

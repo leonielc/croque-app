@@ -33,7 +33,7 @@ body {
 }
 
 /* Automatically changes the cursor when the button is disabled */
-.button:disabled {
+.order-button:disabled {
   cursor: not-allowed;
 }
 
