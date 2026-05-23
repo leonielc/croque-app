@@ -7,7 +7,7 @@ A mobile-first ordering system for croque-monsieur fundraising events.
 ### 1. Supabase Setup
 1. Create a free project at https://app.supabase.com
 2. Go to **SQL Editor → New query**, paste & run `supabase/schema.sql`
-3. Go to **Database → Replication** and toggle ON the `orders` table
+3. Go to **Database → Publications** and inside `supabase_realtime` tables, toggle ON the `orders` table
 4. Copy your **Project URL** and **anon public key** from Settings → API
 
 ### 2. Configure Environment
@@ -18,7 +18,11 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key_here
 ADMIN_PASSWORD=your_secret_password
 ```
 
-### 3. Run Locally
+### 3. Npm setup
+```bash
+npm install
+```
+### 4. Run Locally
 ```bash
 npm run dev
 ```
@@ -51,3 +55,7 @@ PNG files appear in `qr-codes/`. Print and laminate for each table.
 - **Supabase** (PostgreSQL + Realtime)
 - **Tailwind CSS**
 - **Vercel** (hosting)
+
+<p align="right" style="font-style:italic;">
+Made with Claude Sonnet
+</p>
