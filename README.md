@@ -30,13 +30,18 @@ npm run dev
 - Admin dashboard: http://localhost:3000/admin  (password from .env.local)
 - QR code builder: http://localhost:3000/qr
 
-### 4. Deploy to Vercel
+To run the website on your phone, connect it to the local network, and edit `.env.local`. Add :
+```
+DEV_ORIGIN=new_host_id
+```
+
+### 5. Deploy to Vercel
 ```bash
 npx vercel --prod
 ```
 Add the 3 environment variables in Vercel → Project Settings → Environment Variables.
 
-### 5. Generate Print-Ready QR Codes
+### 6. Generate Print-Ready QR Codes
 ```bash
 BASE_URL=https://your-app.vercel.app/order NUM_TABLES=10 node scripts/generate-qr-files.js
 ```
