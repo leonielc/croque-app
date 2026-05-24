@@ -59,7 +59,7 @@ function OrderForm() {
         Table {tableNum}
       </div>
 
-      <h1 className="font-display text-4xl leading-tight mb-2">What would you<br />like   ?</h1>
+      <h1 className="font-display text-4xl leading-tight mb-2">What would you<br />like ll?</h1>
 
 
       {/* Food card */}
