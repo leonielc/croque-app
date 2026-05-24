@@ -60,9 +60,7 @@ function OrderForm() {
       </div>
 
       <h1 className="font-display text-4xl leading-tight mb-2">What would you<br />like?</h1>
-      <p className="text-base mb-10" style={{ color: 'var(--char-soft)' }}>
-        Fresh croque-monsieur, hot from the kitchen.
-      </p>
+
 
       {/* Food card */}
       <div className="rounded-2xl p-5 mb-6 border" style={{ background: 'white', borderColor: 'rgba(44,31,14,0.1)', boxShadow: '0 2px 12px rgba(44,31,14,0.07)' }}>
@@ -71,7 +69,6 @@ function OrderForm() {
                style={{ background: 'var(--toast-light)' }}>🥪</div>
           <div>
             <p className="font-display text-xl">Croque-Monsieur</p>
-            <p className="text-sm" style={{ color: 'var(--char-soft)' }}>Delicious affordable croque-monsieur</p>
           </div>
         </div>
         {/* Qty control */}
