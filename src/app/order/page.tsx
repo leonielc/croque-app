@@ -63,25 +63,25 @@ function OrderForm({ tableNum }: OrderFormProps) {
   ) 
 
   return ( 
-    <div className="max-w-md md:max-w-4xl mx-auto px-4 py-8 pb-16"> 
+    <div className="max-w-md md:max-w-4xl mx-auto px-4 py-6 md:py-[5vh] pb-16"> 
       
       {/* Centered Header Section */} 
-      <div className="flex flex-col text-center w-full mb-10">
+      <div className="flex flex-row justify-between w-full mb-10 mt-8 md:mb-[5vh] md:mt-[5vh] md:items-centergit">
         {/* Table badge */} 
-        <div className="inline-flex w-fit items-center gap-2 px-4 py-2 rounded-full text-sm md:text-base font-semibold mb-6" 
+        <div className="inline-flex h-fit whitespace-nowrap shrink-0 items-center order-2 gap-2 px-4 py-2 rounded-full text-base font-semibold" 
           style={{ background: 'var(--toast-light)', color: 'var(--toast-dark)', border: '1px solid rgba(200,136,42,0.3)' }}> 
           <span className="animate-pulse-dot w-2 h-2 rounded-full" style={{ background: 'var(--toast)' }} /> 
-          Table {tableNum} 
+          Table {tableNum}  
         </div> 
 
         {/* Title is now un-broken and permanently centered */}
-        <h1 className="font-display text-4xl md:text-5xl leading-tight mb-2">
+        <h1 className="font-display text-4xl md:text-5xl leading-tight">
           What would you like?
         </h1> 
 
       </div>
 
-      {/* Side-by-side interactive grid for desktop, stacks on mobile */}
+      {/* Side-by-side intereactive grid for desktop, stacks on mobile */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
         
         {/* Left Column: Food card */} 
