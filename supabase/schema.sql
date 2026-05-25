@@ -36,6 +36,10 @@ create policy "Anyone can update orders"
   on orders for update
   using (true);
 
+create policy "Anyone can delete orders"
+  on orders for delete
+  using (true);
+  
 -- Enable realtime (also do this in the Supabase dashboard: Database → Replication)
 alter table orders replica identity full;
 
