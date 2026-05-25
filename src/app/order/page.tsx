@@ -91,7 +91,7 @@ function OrderForm({ tableNum }: OrderFormProps) {
               style={{ background: 'var(--toast-light)' }}>🥪</div> 
             <div className="text-left"> 
               <p className="font-display text-2xl">Croque-Monsieur</p> 
-              <p className="text-sm md:text-base" style={{ color: 'var(--char-soft)' }}>Delicious affordable croque-monsieur</p> 
+              <p className="text-sm md:text-base" style={{ color: 'var(--char-soft)' }}>2€</p> 
             </div> 
           </div> 
           
