@@ -53,6 +53,11 @@ export default function AdminPage() {
         const o = payload.new as Order
         setOrders(prev => prev.map(x => x.id === o.id ? o : x))
       })
+      // Listen for DELETES so the UI reflects cleared orders immediately in realtime
+      .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'orders' }, payload => {
+        const oldId = payload.old.id
+        setOrders(prev => prev.filter(x => x.id !== oldId))
+      })
       .subscribe()
 
     return () => { supabase.removeChannel(channel) }
@@ -67,8 +72,30 @@ export default function AdminPage() {
     await supabase.from('orders').update({ archived: !order.archived }).eq('id', order.id)
   }
 
+  // New function to handle mass deletion of delivered orders
+  async function deleteDeliveredOrders() {
+    const deliveredCount = orders.filter(o => o.status === 'delivered').length
+    if (deliveredCount === 0) return
+
+    if (confirm(`Are you sure you want to permanently delete all ${deliveredCount} delivered order(s)?`)) {
+      const { error } = await supabase
+        .from('orders')
+        .delete()
+        .eq('status', 'delivered')
+
+      if (error) {
+        showToast('❌ Error deleting orders')
+      } else {
+        showToast(`🗑️ Cleared ${deliveredCount} delivered order(s)`)
+        // Fallback UI update if realtime takes a second to sync
+        setOrders(prev => prev.filter(o => o.status !== 'delivered'))
+      }
+    }
+  }
+
   const visible = orders.filter(o => filter === 'all' || o.status === filter)
   const pending = orders.filter(o => o.status === 'pending').length
+  const deliveredTotal = orders.filter(o => o.status === 'delivered').length
   const totalCroques = orders.reduce((s, o) => s + o.quantity, 0)
 
   function formatTime(iso: string) {
@@ -100,21 +127,40 @@ export default function AdminPage() {
         ))}
       </div>
 
-      {/* Filters */}
-      <div className="flex gap-2 mb-5 flex-wrap">
-        {(['all','pending','preparing','delivered'] as Filter[]).map(f => (
+      {/* Filters & Actions row */}
+      <div className="flex justify-between items-center mb-5 flex-wrap gap-2">
+        <div className="flex gap-2 flex-wrap">
+          {(['all','pending','preparing','delivered'] as Filter[]).map(f => (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              className="px-4 py-2 rounded-xl text-sm font-semibold transition-all border capitalize"
+              style={{
+                background: filter === f ? 'var(--toast)' : 'white',
+                borderColor: filter === f ? 'var(--toast)' : 'rgba(44,31,14,0.15)',
+                color: filter === f ? 'white' : 'var(--char-soft)',
+                fontFamily: 'DM Sans, sans-serif',
+              }}
+            >{f}</button>
+          ))}
+        </div>
+
+        {/* The new Delete Delivered Action Button */}
+        {deliveredTotal > 0 && (
           <button
-            key={f}
-            onClick={() => setFilter(f)}
-            className="px-4 py-2 rounded-xl text-sm font-semibold transition-all border capitalize"
+            onClick={deleteDeliveredOrders}
+            className="px-4 py-2 rounded-xl text-sm font-semibold transition-all border"
             style={{
-              background: filter === f ? 'var(--toast)' : 'white',
-              borderColor: filter === f ? 'var(--toast)' : 'rgba(44,31,14,0.15)',
-              color: filter === f ? 'white' : 'var(--char-soft)',
+              background: '#FDF2F2',
+              borderColor: '#F87171',
+              color: '#DC2626',
               fontFamily: 'DM Sans, sans-serif',
+              cursor: 'pointer'
             }}
-          >{f}</button>
-        ))}
+          >
+            🗑️ Clear Delivered ({deliveredTotal})
+          </button>
+        )}
       </div>
 
       {/* Orders list */}
