@@ -28,6 +28,11 @@ export default function QRPage() {
       item.style.cssText = 'background:white;border-radius:16px;border:1px solid rgba(44,31,14,0.1);padding:16px 12px;text-align:center;box-shadow:0 2px 8px rgba(44,31,14,0.06);'
       const canvas = document.createElement('div')
       item.appendChild(canvas)
+      const tagline = document.createElement('p')
+      tagline.textContent = '🥪 Order your croque-monsieur here!'
+      tagline.style.cssText = "font-family:'DM Sans',sans-serif;font-size:11px;color:#9C7E5A;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;"
+      item.insertBefore(tagline, canvas)
+
       const label = document.createElement('p')
       label.textContent = 'Table ' + t
       label.style.cssText = "font-family:'Playfair Display',serif;font-size:16px;color:#2C1F0E;margin-top:10px;"
