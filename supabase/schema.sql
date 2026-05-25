@@ -1,7 +1,9 @@
 -- Run this in the Supabase SQL editor:
 -- https://app.supabase.com → your project → SQL Editor → New query
 
-create table if not exists orders (
+drop table if exists order;
+
+create table orders (
   id         uuid        primary key default gen_random_uuid(),
   name       text        not null,
   table_num  integer     not null,
