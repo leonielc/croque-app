@@ -5,50 +5,76 @@ import { useSearchParams } from 'next/navigation'
 import { supabase } from '@/lib/supabase' 
 import { Suspense } from 'react' 
 
-// Définition des articles disponibles
 const PRODUCTS = [
-  { id: 'onigiri', name: 'Onigiri', price: '2€', emoji: '🍙', desc: 'Tuna-mayo onigiri 🍙', maxQty: 4 },
-  { id: 'iced_tea', name: 'Thé glacé maison', price: '3.50€', emoji: '🧊', desc: 'Thé vert infusé au yuzu', maxQty: 5 },
-  { id: 'soda', name: 'Ramune (Limonade japonaise)', price: '3€', emoji: '🍾', desc: 'Goût original', maxQty: 5 },
-  { id: 'water', name: 'Eau plate / gazeuse', price: '2€', emoji: '💧', desc: '50cl', maxQty: 5 },
+  { id: 'onigiri', name: 'Onigiri', price: 2.00, emoji: '🍙', desc: 'Tuna-mayo onigiri 🍙' },
+  { id: 'iced_tea', name: 'Thé glacé maison', price: 3.50, emoji: '🧊', desc: 'Thé vert infusé au yuzu' },
+  { id: 'soda', name: 'Ramune (Limonade)', price: 3.00, emoji: '🍾', desc: 'Goût original' },
+  { id: 'water', name: 'Eau plate / gazeuse', price: 2.00, emoji: '💧', desc: '50cl' },
 ]
+
+interface CartItem {
+  product: typeof PRODUCTS[0];
+  quantity: number;
+}
 
 interface OrderFormProps {
   tableNum: number;
 }
 
 function OrderForm({ tableNum }: OrderFormProps) { 
-  const [selectedProduct, setSelectedProduct] = useState(PRODUCTS[0])
+  const [cart, setCart] = useState<CartItem[]>([])
   const [name, setName] = useState('') 
-  const [qty, setQty] = useState(1) 
   const [done, setDone] = useState(false) 
   const [error, setError] = useState('') 
   const [loading, setLoading] = useState(false) 
 
+  // Ajouter ou modifier un article dans le panier
+  function updateCart(product: typeof PRODUCTS[0], delta: number) {
+    setCart(prev => {
+      const existingIndex = prev.findIndex(item => item.product.id === product.id)
+      if (existingIndex > -1) {
+        const newQty = prev[existingIndex].quantity + delta
+        if (newQty <= 0) {
+          return prev.filter((_, idx) => idx !== existingIndex)
+        } else {
+          const updated = [...prev]
+          updated[existingIndex] = { ...updated[existingIndex], quantity: newQty }
+          return updated
+        }
+      } else if (delta > 0) {
+        return [...prev, { product, quantity: 1 }]
+      }
+      return prev
+    })
+  }
+
+  const totalItemsCount = cart.reduce((sum, item) => sum + item.quantity, 0)
+  const totalPrice = cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0)
+
   async function placeOrder() { 
-    if (!name.trim()) { setError('Please enter your name.'); return } 
+    if (!name.trim()) { setError('Veuillez entrer votre prénom.'); return } 
+    if (cart.length === 0) { setError('Votre panier est vide.'); return }
     setError('') 
     setLoading(true) 
     
     try {
-      // On stocke le nom de l'article commandé dans le champ ou on adapte selon ta base de données
+      // On envoie le panier global dans la colonne "items" (JSON) et le total des quantités dans "quantity"
       const { error: dbErr } = await supabase 
         .from('orders') 
         .insert({ 
           name: name.trim(), 
           table_num: tableNum, 
-          quantity: qty,
-          // Si ta table Supabase a une colonne pour l'item/produit, décommente la ligne ci-dessous :
-          // item: selectedProduct.name 
+          quantity: totalItemsCount,
+          items: cart.map(i => ({ name: i.product.name, quantity: i.quantity, emoji: i.product.emoji }))
         }) 
       
       if (dbErr) { 
-        setError('Something went wrong. Please try again.'); 
+        setError("Une erreur est survenue. Veuillez réessayer."); 
         return; 
       } 
       setDone(true) 
     } catch (err) {
-      setError('Network connection error.');
+      setError('Erreur de connexion réseau.');
     } finally {
       setLoading(false) 
     }
@@ -60,17 +86,13 @@ function OrderForm({ tableNum }: OrderFormProps) {
         style={{ background: '#EBF5EF' }}>✅</div> 
       <h2 className="font-display text-3xl md:text-4xl mb-3">Commande reçue !</h2> 
       <p className="text-lg md:text-xl mb-8" style={{ color: 'var(--char-soft)' }}> 
-        Préparation de votre commande pour la <strong style={{ color: 'var(--char)' }}>Table {tableNum}</strong>.<br /> 
+        Préparation en cours pour la <strong style={{ color: 'var(--char)' }}>Table {tableNum}</strong>.<br /> 
         On vous apporte ça très vite ! 
       </p> 
-      <div className="flex items-center gap-2 px-5 py-3 rounded-full font-semibold text-base mb-6" 
-        style={{ background: '#EBF5EF', color: '#2E7D5E' }}> 
-        {selectedProduct.emoji} {qty} {selectedProduct.name}{qty > 1 ? 's' : ''} en route 
-      </div> 
       <button 
         type="button"
-        onClick={() => { setDone(false); setQty(1); setName('') }} 
-        className="w-full max-w-xs py-4 rounded-2xl font-semibold text-base border transition-all" 
+        onClick={() => { setDone(false); setCart([]); setName('') }} 
+        className="w-full max-w-xs py-4 rounded-2xl font-semibold text-base border transition-all cursor-pointer" 
         style={{ borderColor: 'rgba(44,31,14,0.15)', color: 'var(--char-mid)', background: 'white' }} 
       > 
         + Passer une autre commande 
@@ -79,7 +101,7 @@ function OrderForm({ tableNum }: OrderFormProps) {
   ) 
 
   return ( 
-    <div className="max-w-md md:max-w-4xl mx-auto px-4 py-6 md:py-[5vh] pb-16"> 
+    <div className="max-w-md md:max-w-4xl mx-auto px-4 py-6 md:py-[5vh] pb-24"> 
       
       {/* En-tête */} 
       <div className="flex flex-row justify-between w-full mb-8 mt-4 md:mb-[5vh] md:mt-[5vh] md:items-center">
@@ -90,78 +112,75 @@ function OrderForm({ tableNum }: OrderFormProps) {
         </div> 
 
         <h1 className="font-display text-3xl md:text-5xl leading-tight">
-          Qu'est-ce qui vous ferait plaisir ?
+          Faites votre choix
         </h1> 
       </div>
 
-      {/* Sélecteur de produits (onglets ou cartes de choix) */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-        {PRODUCTS.map(p => {
-          const isSelected = selectedProduct.id === p.id
-          return (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => { setSelectedProduct(p); setQty(1); }}
-              className="p-4 rounded-2xl border text-left transition-all flex flex-col justify-between"
-              style={{
-                background: isSelected ? 'var(--toast-light)' : 'white',
-                borderColor: isSelected ? 'var(--toast)' : 'rgba(44,31,14,0.1)',
-                boxShadow: '0 2px 8px rgba(44,31,14,0.04)',
-                cursor: 'pointer'
-              }}
-            >
-              <span className="text-3xl mb-2">{p.emoji}</span>
-              <div>
-                <p className="font-semibold text-sm md:text-base">{p.name}</p>
-                <p className="text-xs" style={{ color: 'var(--char-soft)' }}>{p.price}</p>
-              </div>
-            </button>
-          )
-        })}
-      </div>
-
-      {/* Grille principale */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
         
-        {/* Colonne de gauche : Carte de l'article sélectionné & Quantité */} 
-        <div className="w-full rounded-2xl p-6 border" style={{ background: 'white', borderColor: 'rgba(44,31,14,0.1)', boxShadow: '0 2px 12px rgba(44,31,14,0.07)' }}> 
-          <div className="flex items-center gap-4 mb-6"> 
-            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl flex-shrink-0" 
-              style={{ background: 'var(--toast-light)' }}>{selectedProduct.emoji}</div> 
-            <div className="text-left"> 
-              <p className="font-display text-2xl">{selectedProduct.name}</p> 
-              <p className="text-sm md:text-base" style={{ color: 'var(--char-soft)' }}>{selectedProduct.price}</p>
-              <p className="text-sm" style={{ color: 'var(--char-soft)' }}>{selectedProduct.desc}</p> 
-            </div> 
-          </div> 
-          
-          {/* Contrôle de quantité */} 
-          <div className="flex items-center justify-between p-2 rounded-2xl" style={{ background: 'var(--cream)' }}> 
-            <button 
-              type="button"
-              onClick={() => setQty(q => Math.max(1, q - 1))} 
-              disabled={qty <= 1} 
-              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none cursor-pointer" 
-            > 
-              − 
-            </button> 
-            <span className="font-display text-4xl leading-none select-none" style={{ minWidth: 60, textAlign: 'center' }}> 
-              {qty} 
-            </span> 
-            <button 
-              type="button"
-              onClick={() => setQty(q => Math.min(selectedProduct.maxQty, q + 1))} 
-              disabled={qty >= selectedProduct.maxQty} 
-              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none cursor-pointer" 
-            > 
-              + 
-            </button> 
-          </div> 
+        {/* Liste des produits disponibles */} 
+        <div className="flex flex-col gap-4">
+          <h2 className="font-display text-xl">La Carte</h2>
+          {PRODUCTS.map(product => {
+            const cartItem = cart.find(i => i.product.id === product.id)
+            const qty = cartItem ? cartItem.quantity : 0
+
+            return (
+              <div key={product.id} className="rounded-2xl p-4 border flex items-center justify-between gap-4 bg-white" style={{ borderColor: 'rgba(44,31,14,0.1)', boxShadow: '0 2px 8px rgba(44,31,14,0.04)' }}>
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">{product.emoji}</span>
+                  <div>
+                    <p className="font-semibold">{product.name}</p>
+                    <p className="text-xs" style={{ color: 'var(--char-soft)' }}>{product.price.toFixed(2)}€ · {product.desc}</p>
+                  </div>
+                </div>
+
+                {/* Boutons d'ajout / retrait rapide */}
+                <div className="flex items-center gap-2">
+                  {qty > 0 && (
+                    <>
+                      <button 
+                        type="button"
+                        onClick={() => updateCart(product, -1)}
+                        className="w-10 h-10 rounded-xl flex items-center justify-center font-bold border cursor-pointer"
+                        style={{ background: 'var(--cream)', borderColor: 'rgba(44,31,14,0.15)' }}
+                      >−</button>
+                      <span className="font-display text-lg w-6 text-center">{qty}</span>
+                    </>
+                  )}
+                  <button 
+                    type="button"
+                    onClick={() => updateCart(product, 1)}
+                    className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-white cursor-pointer"
+                    style={{ background: 'var(--toast)' }}
+                  >+</button>
+                </div>
+              </div>
+            )
+          })}
         </div> 
 
-        {/* Colonne de droite : Nom & Validation */} 
-        <div className="w-full text-left">
+        {/* Panier & Validation */} 
+        <div className="w-full text-left rounded-2xl p-6 border bg-white sticky top-6" style={{ borderColor: 'rgba(44,31,14,0.1)', boxShadow: '0 4px 16px rgba(44,31,14,0.06)' }}>
+          <h2 className="font-display text-2xl mb-4">Votre Panier</h2>
+
+          {cart.length === 0 ? (
+            <p className="text-sm py-6 text-center" style={{ color: 'var(--char-soft)' }}>Votre panier est vide pour l'instant.</p>
+          ) : (
+            <div className="flex flex-col gap-3 mb-6">
+              {cart.map(item => (
+                <div key={item.product.id} className="flex justify-between items-center text-sm border-b pb-2" style={{ borderColor: 'rgba(44,31,14,0.08)' }}>
+                  <span>{item.product.emoji} {item.product.name} × <strong>{item.quantity}</strong></span>
+                  <span className="font-semibold">{(item.product.price * item.quantity).toFixed(2)}€</span>
+                </div>
+              ))}
+              <div className="flex justify-between items-center font-display text-xl pt-2">
+                <span>Total</span>
+                <span>{totalPrice.toFixed(2)}€</span>
+              </div>
+            </div>
+          )}
+
           <label className="block text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--char-soft)' }}> 
             Votre prénom 
           </label> 
@@ -169,35 +188,28 @@ function OrderForm({ tableNum }: OrderFormProps) {
             type="text" 
             value={name} 
             onChange={e => setName(e.target.value)} 
-            onKeyDown={e => e.key === 'Enter' && placeOrder()} 
             placeholder="ex: Marie" 
             autoComplete="off" 
-            name="customer-name-field"
-            className="w-full px-5 py-5 rounded-2xl text-2xl outline-none transition-all" 
+            className="w-full px-4 py-4 rounded-xl text-lg outline-none transition-all mb-4" 
             style={{ 
               border: error ? '1.5px solid #E24B4A' : '1.5px solid rgba(44,31,14,0.15)', 
               background: 'white', 
               color: 'var(--char)', 
-              fontFamily: 'DM Sans, sans-serif', 
-              boxShadow: '0 2px 12px rgba(44,31,14,0.07)', 
             }} 
           /> 
-          {error && <p className="text-sm mt-2" style={{ color: '#E24B4A' }}>{error}</p>} 
+          {error && <p className="text-sm mb-3" style={{ color: '#E24B4A' }}>{error}</p>} 
 
           <button 
             type="button"
             onClick={placeOrder} 
-            disabled={loading} 
-            className="w-full py-6 md:py-6 rounded-2xl text-2xl md:text-3xl font-semibold text-white mt-6 transition-all active:opacity-80 disabled:opacity-50 select-none" 
+            disabled={loading || cart.length === 0} 
+            className="w-full py-4 rounded-xl text-xl font-semibold text-white transition-all active:opacity-80 disabled:opacity-40 cursor-pointer" 
             style={{ 
               background: 'var(--toast)', 
-              boxShadow: '0 4px 16px rgba(200,136,42,0.35)', 
-              fontFamily: 'DM Sans, sans-serif', 
-              border: 'none', 
-              cursor: loading ? 'not-allowed' : 'pointer', 
+              boxShadow: '0 4px 12px rgba(200,136,42,0.3)', 
             }} 
           > 
-            {loading ? 'Validation en cours…' : `✨ Commander (${selectedProduct.price})`} 
+            {loading ? 'Validation…' : `Commander (${totalPrice.toFixed(2)}€)`} 
           </button> 
         </div>
 
@@ -214,7 +226,7 @@ function SearchParamsWrapper() {
 
 export default function OrderPage() { 
   return ( 
-    <Suspense fallback={<div className="p-12 text-center text-xl font-semibold" style={{ color: 'var(--char-soft)' }}>Chargement du menu...</div>}> 
+    <Suspense fallback={<div className="p-12 text-center text-xl font-semibold" style={{ color: 'var(--char-soft)' }}>Chargement...</div>}> 
       <SearchParamsWrapper />
     </Suspense> 
   ) 
