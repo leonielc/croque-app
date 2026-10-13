@@ -1,6 +1,6 @@
-# 🥪 Le Croque — Table Ordering App
+# 🍙 Onigiriichi — Table Ordering App
 
-A mobile-first ordering system for croque-monsieur fundraising events.
+A mobile-first ordering system for food at mahjong events.
 
 ## Quick Start
 

@@ -44,12 +44,12 @@ function OrderForm({ tableNum }: OrderFormProps) {
         style={{ background: '#EBF5EF' }}>✅</div> 
       <h2 className="font-display text-3xl md:text-4xl mb-3">Order received!</h2> 
       <p className="text-lg md:text-xl mb-8" style={{ color: 'var(--char-soft)' }}> 
-        Preparing your croques for <strong style={{ color: 'var(--char)' }}>Table {tableNum}</strong>.<br /> 
+        Preparing your onigiris for <strong style={{ color: 'var(--char)' }}>Table {tableNum}</strong>.<br /> 
         We'll bring them over soon! 
       </p> 
       <div className="flex items-center gap-2 px-5 py-3 rounded-full font-semibold text-base mb-6" 
         style={{ background: '#EBF5EF', color: '#2E7D5E' }}> 
-        🥪 {qty} croque{qty > 1 ? 's' : ''} on the way 
+        🍙 {qty} Onigiri{qty > 1 ? 's' : ''} on the way 
       </div> 
       <button 
         type="button"
@@ -88,9 +88,9 @@ function OrderForm({ tableNum }: OrderFormProps) {
         <div className="w-full rounded-2xl p-6 border" style={{ background: 'white', borderColor: 'rgba(44,31,14,0.1)', boxShadow: '0 2px 12px rgba(44,31,14,0.07)' }}> 
           <div className="flex items-center gap-4 mb-6"> 
             <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl flex-shrink-0" 
-              style={{ background: 'var(--toast-light)' }}>🥪</div> 
+              style={{ background: 'var(--toast-light)' }}>🍙</div> 
             <div className="text-left"> 
-              <p className="font-display text-2xl">Croque-Monsieur</p> 
+              <p className="font-display text-2xl">Onigiri</p> 
               <p className="text-sm md:text-base" style={{ color: 'var(--char-soft)' }}>2€</p> 
             </div> 
           </div> 

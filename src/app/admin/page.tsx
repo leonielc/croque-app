@@ -117,7 +117,7 @@ export default function AdminPage() {
       <div className="grid grid-cols-3 gap-3 mb-6">
         {[
           { label: 'Orders',  value: orders.length },
-          { label: 'Croques', value: totalCroques   },
+          { label: 'Onigiris', value: totalCroques   },
           { label: 'Pending', value: pending         },
         ].map(s => (
           <div key={s.label} className="rounded-2xl p-4 text-center border" style={{ background: 'white', borderColor: 'rgba(44,31,14,0.1)' }}>

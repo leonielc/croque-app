@@ -29,7 +29,7 @@ export default function QRPage() {
       const canvas = document.createElement('div')
       item.appendChild(canvas)
       const tagline = document.createElement('p')
-      tagline.textContent = '🥪 Order your croque-monsieur here!'
+      tagline.textContent = '🍙 Order your onigiris here!'
       tagline.style.cssText = "font-family:'DM Sans',sans-serif;font-size:11px;color:#9C7E5A;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;"
       item.insertBefore(tagline, canvas)
 
