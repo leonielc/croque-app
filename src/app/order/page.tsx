@@ -127,7 +127,7 @@ function OrderForm({ tableNum }: OrderFormProps) {
             <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl flex-shrink-0" 
               style={{ background: 'var(--toast-light)' }}>🍙</div> 
             <div className="text-left"> 
-              <p className="font-display text-2xl">Onigiri</p> 
+              <p className="font-display text-2xl">Onigiri2</p> 
               <p className="text-sm md:text-base" style={{ color: 'var(--char-soft)' }}>2€</p>
               <p className="text-sm" style={{ color: 'var(--char-soft)' }}>Tuna-mayo onigiri 🍙</p> 
             </div> 
@@ -157,7 +157,222 @@ function OrderForm({ tableNum }: OrderFormProps) {
             </button> 
           </div> 
         </div> 
-
+        {/* Left Column: Food card */} 
+        <div className="w-full rounded-2xl p-6 border" style={{ background: 'white', borderColor: 'rgba(44,31,14,0.1)', boxShadow: '0 2px 12px rgba(44,31,14,0.07)' }}> 
+          <div className="flex items-center gap-4 mb-6"> 
+            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl flex-shrink-0" 
+              style={{ background: 'var(--toast-light)' }}>🍙</div> 
+            <div className="text-left"> 
+              <p className="font-display text-2xl">Onigiri3</p> 
+              <p className="text-sm md:text-base" style={{ color: 'var(--char-soft)' }}>2€</p>
+              <p className="text-sm" style={{ color: 'var(--char-soft)' }}>Tuna-mayo onigiri 🍙</p> 
+            </div> 
+          </div> 
+          
+          
+          {/* Qty control */} 
+          <div className="flex items-center justify-between p-2 rounded-2xl" style={{ background: 'var(--cream)' }}> 
+            <button 
+              type="button"
+              onClick={() => setQty(q => Math.max(1, q - 1))} 
+              disabled={qty <= 1} 
+              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none" 
+            > 
+              − 
+            </button> 
+            <span className="font-display text-4xl leading-none select-none" style={{ minWidth: 60, textAlign: 'center' }}> 
+              {qty} 
+            </span> 
+            <button 
+              type="button"
+              onClick={() => setQty(q => Math.min(4, q + 1))} 
+              disabled={qty >= 4} 
+              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none" 
+            > 
+              + 
+            </button> 
+          </div> 
+        </div> 
+                {/* Left Column: Food card */} 
+        <div className="w-full rounded-2xl p-6 border" style={{ background: 'white', borderColor: 'rgba(44,31,14,0.1)', boxShadow: '0 2px 12px rgba(44,31,14,0.07)' }}> 
+          <div className="flex items-center gap-4 mb-6"> 
+            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl flex-shrink-0" 
+              style={{ background: 'var(--toast-light)' }}>🍙</div> 
+            <div className="text-left"> 
+              <p className="font-display text-2xl">Onigiri4</p> 
+              <p className="text-sm md:text-base" style={{ color: 'var(--char-soft)' }}>2€</p>
+              <p className="text-sm" style={{ color: 'var(--char-soft)' }}>Tuna-mayo onigiri 🍙</p> 
+            </div> 
+          </div> 
+          
+          
+          {/* Qty control */} 
+          <div className="flex items-center justify-between p-2 rounded-2xl" style={{ background: 'var(--cream)' }}> 
+            <button 
+              type="button"
+              onClick={() => setQty(q => Math.max(1, q - 1))} 
+              disabled={qty <= 1} 
+              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none" 
+            > 
+              − 
+            </button> 
+            <span className="font-display text-4xl leading-none select-none" style={{ minWidth: 60, textAlign: 'center' }}> 
+              {qty} 
+            </span> 
+            <button 
+              type="button"
+              onClick={() => setQty(q => Math.min(4, q + 1))} 
+              disabled={qty >= 4} 
+              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none" 
+            > 
+              + 
+            </button> 
+          </div> 
+        </div> 
+                {/* Left Column: Food card */} 
+        <div className="w-full rounded-2xl p-6 border" style={{ background: 'white', borderColor: 'rgba(44,31,14,0.1)', boxShadow: '0 2px 12px rgba(44,31,14,0.07)' }}> 
+          <div className="flex items-center gap-4 mb-6"> 
+            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl flex-shrink-0" 
+              style={{ background: 'var(--toast-light)' }}>🍙</div> 
+            <div className="text-left"> 
+              <p className="font-display text-2xl">Onigiri5</p> 
+              <p className="text-sm md:text-base" style={{ color: 'var(--char-soft)' }}>2€</p>
+              <p className="text-sm" style={{ color: 'var(--char-soft)' }}>Tuna-mayo onigiri 🍙</p> 
+            </div> 
+          </div> 
+          
+          
+          {/* Qty control */} 
+          <div className="flex items-center justify-between p-2 rounded-2xl" style={{ background: 'var(--cream)' }}> 
+            <button 
+              type="button"
+              onClick={() => setQty(q => Math.max(1, q - 1))} 
+              disabled={qty <= 1} 
+              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none" 
+            > 
+              − 
+            </button> 
+            <span className="font-display text-4xl leading-none select-none" style={{ minWidth: 60, textAlign: 'center' }}> 
+              {qty} 
+            </span> 
+            <button 
+              type="button"
+              onClick={() => setQty(q => Math.min(4, q + 1))} 
+              disabled={qty >= 4} 
+              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none" 
+            > 
+              + 
+            </button> 
+          </div> 
+        </div> 
+                {/* Left Column: Food card */} 
+        <div className="w-full rounded-2xl p-6 border" style={{ background: 'white', borderColor: 'rgba(44,31,14,0.1)', boxShadow: '0 2px 12px rgba(44,31,14,0.07)' }}> 
+          <div className="flex items-center gap-4 mb-6"> 
+            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl flex-shrink-0" 
+              style={{ background: 'var(--toast-light)' }}>🍙</div> 
+            <div className="text-left"> 
+              <p className="font-display text-2xl">Onigiri6</p> 
+              <p className="text-sm md:text-base" style={{ color: 'var(--char-soft)' }}>2€</p>
+              <p className="text-sm" style={{ color: 'var(--char-soft)' }}>Tuna-mayo onigiri 🍙</p> 
+            </div> 
+          </div> 
+          
+          
+          {/* Qty control */} 
+          <div className="flex items-center justify-between p-2 rounded-2xl" style={{ background: 'var(--cream)' }}> 
+            <button 
+              type="button"
+              onClick={() => setQty(q => Math.max(1, q - 1))} 
+              disabled={qty <= 1} 
+              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none" 
+            > 
+              − 
+            </button> 
+            <span className="font-display text-4xl leading-none select-none" style={{ minWidth: 60, textAlign: 'center' }}> 
+              {qty} 
+            </span> 
+            <button 
+              type="button"
+              onClick={() => setQty(q => Math.min(4, q + 1))} 
+              disabled={qty >= 4} 
+              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none" 
+            > 
+              + 
+            </button> 
+          </div> 
+        </div> 
+                {/* Left Column: Food card */} 
+        <div className="w-full rounded-2xl p-6 border" style={{ background: 'white', borderColor: 'rgba(44,31,14,0.1)', boxShadow: '0 2px 12px rgba(44,31,14,0.07)' }}> 
+          <div className="flex items-center gap-4 mb-6"> 
+            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl flex-shrink-0" 
+              style={{ background: 'var(--toast-light)' }}>🍙</div> 
+            <div className="text-left"> 
+              <p className="font-display text-2xl">Onigiri7</p> 
+              <p className="text-sm md:text-base" style={{ color: 'var(--char-soft)' }}>2€</p>
+              <p className="text-sm" style={{ color: 'var(--char-soft)' }}>Tuna-mayo onigiri 🍙</p> 
+            </div> 
+          </div> 
+          
+          
+          {/* Qty control */} 
+          <div className="flex items-center justify-between p-2 rounded-2xl" style={{ background: 'var(--cream)' }}> 
+            <button 
+              type="button"
+              onClick={() => setQty(q => Math.max(1, q - 1))} 
+              disabled={qty <= 1} 
+              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none" 
+            > 
+              − 
+            </button> 
+            <span className="font-display text-4xl leading-none select-none" style={{ minWidth: 60, textAlign: 'center' }}> 
+              {qty} 
+            </span> 
+            <button 
+              type="button"
+              onClick={() => setQty(q => Math.min(4, q + 1))} 
+              disabled={qty >= 4} 
+              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none" 
+            > 
+              + 
+            </button> 
+          </div> 
+        </div> 
+                {/* Left Column: Food card */} 
+        <div className="w-full rounded-2xl p-6 border" style={{ background: 'white', borderColor: 'rgba(44,31,14,0.1)', boxShadow: '0 2px 12px rgba(44,31,14,0.07)' }}> 
+          <div className="flex items-center gap-4 mb-6"> 
+            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl flex-shrink-0" 
+              style={{ background: 'var(--toast-light)' }}>🍙</div> 
+            <div className="text-left"> 
+              <p className="font-display text-2xl">Onigiri8</p> 
+              <p className="text-sm md:text-base" style={{ color: 'var(--char-soft)' }}>2€</p>
+              <p className="text-sm" style={{ color: 'var(--char-soft)' }}>Tuna-mayo onigiri 🍙</p> 
+            </div> 
+          </div> 
+          
+          
+          {/* Qty control */} 
+          <div className="flex items-center justify-between p-2 rounded-2xl" style={{ background: 'var(--cream)' }}> 
+            <button 
+              type="button"
+              onClick={() => setQty(q => Math.max(1, q - 1))} 
+              disabled={qty <= 1} 
+              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none" 
+            > 
+              − 
+            </button> 
+            <span className="font-display text-4xl leading-none select-none" style={{ minWidth: 60, textAlign: 'center' }}> 
+              {qty} 
+            </span> 
+            <button 
+              type="button"
+              onClick={() => setQty(q => Math.min(4, q + 1))} 
+              disabled={qty >= 4} 
+              className="order-button w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-all active:opacity-60 disabled:opacity-30 select-none" 
+            > 
+              + 
+            </button> 
+          </div> 
+        </div> 
         {/* Right Column: Input & CTA */} 
         <div className="w-full text-left">
           <label className="block text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--char-soft)' }}> 
