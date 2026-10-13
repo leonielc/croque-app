@@ -96,6 +96,16 @@ function OrderForm({ tableNum }: OrderFormProps) {
             </div> 
           </div> 
           
+          <div className="flex items-center gap-4 mb-6"> 
+            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-4xl flex-shrink-0" 
+              style={{ background: 'var(--toast-light)' }}>🍙</div> 
+            <div className="text-left"> 
+              <p className="font-display text-2xl">Onigiri</p> 
+              <p className="text-sm md:text-base" style={{ color: 'var(--char-soft)' }}>2€</p>
+              <p className="text-sm" style={{ color: 'var(--char-soft)' }}>Tuna-mayo onigiri 🍙</p> 
+            </div> 
+          </div> 
+
           {/* Qty control */} 
           <div className="flex items-center justify-between p-2 rounded-2xl" style={{ background: 'var(--cream)' }}> 
             <button 
