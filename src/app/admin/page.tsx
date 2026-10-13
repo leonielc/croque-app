@@ -118,7 +118,7 @@ export default function AdminPage() {
           { label: 'Orders',  value: orders.length },
           { label: 'Items',   value: totalArticles },
           { label: 'Pending', value: pending },
-          { label: 'Moneyyy', value: `${totalRevenue}€` },
+          { label: 'Moneyyy', value: `${totalRevenue.toFixed(2)}€` }, //à remettre en float 
         ].map(s => (
           <div key={s.label} className="rounded-2xl p-4 text-center border bg-white" style={{ borderColor: 'rgba(44,31,14,0.1)' }}>
             <span className="font-display text-3xl md:text-4xl block">{s.value}</span>

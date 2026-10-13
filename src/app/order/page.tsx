@@ -6,11 +6,11 @@ import { supabase } from '@/lib/supabase'
 import { Suspense } from 'react' 
 
 const PRODUCTS = [
-  { id: 'onigiri', name: 'Tuna-mayo onigiri', price: 2.00, emoji: '🍙' },
-  { id: 'gold_apple', name: 'Gold Apple 4.5% 33cl', price: 4, emoji: '🍺' },
-  { id: 'cuvee_troll', name: 'Cuvée des trolls 7% 33cl', price: 4, emoji: '🍺' },
-  { id: 'kasteel_rouge', name: 'Kasteel rouge 8% 33cl', price: 4, emoji: '🍺' },
-  { id: 'chimay_bleue', name: 'Chimay bleue 9% 33cl', price: 4, emoji: '🍺' },
+  { id: 'onigiri', name: 'Tuna-mayo onigiri', price: 2, emoji: '🍙' },
+  { id: 'gold_apple', name: 'Gold Apple 4.5% 33cl', price: 3.5, emoji: '🍺' },
+  { id: 'cuvee_troll', name: 'Cuvée des trolls 7% 33cl', price: 3, emoji: '🍺' },
+  { id: 'kasteel_rouge', name: 'Kasteel rouge 8% 33cl', price: 3, emoji: '🍺' },
+  { id: 'chimay_bleue', name: 'Chimay bleue 9% 33cl', price: 3.5, emoji: '🍺' },
   { id: 'coca_normal', name: 'Coca-Cola normal 20cl', price: 2, emoji: '🥤'},
   { id: 'coca_zero', name: 'Coca-Cola zéro 33cl', price: 2, emoji: '🥤'},
   { id: 'fanta', name: 'Fanta 20cl', price: 2, emoji: '🥤'},
