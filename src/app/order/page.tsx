@@ -7,9 +7,9 @@ import { Suspense } from 'react'
 
 const PRODUCTS = [
   { id: 'onigiri', name: 'Tuna-mayo onigiri', price: 2, emoji: '🍙' },
-  { id: 'onigiri', name: "Chips Lay's Nature", price: 1.5, emoji: '🥔' },
-  { id: 'onigiri', name: "Chips Lay's Paprika", price: 1.5, emoji: '🥔' },
-  { id: 'onigiri', name: "Chips Lay's Pickles", price: 1.5, emoji: '🥔' },
+  { id: 'chips_nature', name: "Chips Lay's Nature", price: 1.5, emoji: '🥔' },
+  { id: 'chips_paprika', name: "Chips Lay's Paprika", price: 1.5, emoji: '🥔' },
+  { id: 'chips_pickles', name: "Chips Lay's Pickles", price: 1.5, emoji: '🥔' },
   { id: 'gold_apple', name: 'Gold Apple 4.5% 33cl', price: 3.5, emoji: '🍺' },
   { id: 'cuvee_troll', name: 'Cuvée des trolls 7% 33cl', price: 3, emoji: '🍺' },
   { id: 'kasteel_rouge', name: 'Kasteel rouge 8% 33cl', price: 3, emoji: '🍺' },
