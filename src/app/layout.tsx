@@ -3,7 +3,7 @@ import { Analytics } from "@vercel/analytics/next"
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Onigiriichi — Order',
+  title: 'Onigiriichi',
   description: 'Order onigiris at your table',
 }
 
