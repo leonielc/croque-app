@@ -186,7 +186,6 @@ function OrderForm({ tableNum }: OrderFormProps) {
             type="text" 
             value={name} 
             onChange={e => setName(e.target.value)} 
-            placeholder="e.g. Marie" 
             autoComplete="off" 
             className="w-full px-4 py-4 rounded-xl text-lg outline-none transition-all mb-4" 
             style={{ 
