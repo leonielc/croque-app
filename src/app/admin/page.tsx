@@ -26,6 +26,13 @@ function playBeep() {
   } catch {}
 }
 
+function getOrderTotal(order: any): number {
+  if (order.items && Array.isArray(order.items)) {
+    return order.items.reduce((sum: number, i: any) => sum + (i.price ? i.price * i.quantity : (i.quantity * 2)), 0)
+  }
+  return order.quantity * 2
+}
+
 export default function AdminPage() {
   const [orders,  setOrders]  = useState<Order[]>([])
   const [filter,  setFilter]  = useState<Filter>('all')
@@ -90,6 +97,7 @@ export default function AdminPage() {
   const pending = orders.filter(o => o.status === 'pending').length
   const deliveredTotal = orders.filter(o => o.status === 'delivered').length
   const totalArticles = orders.reduce((s, o) => s + o.quantity, 0)
+  const totalRevenue = orders.reduce((sum, o) => sum + getOrderTotal(o), 0)
 
   function formatTime(iso: string) {
     return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -105,14 +113,15 @@ export default function AdminPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-3 mb-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         {[
           { label: 'Orders',  value: orders.length },
           { label: 'Items',   value: totalArticles },
           { label: 'Pending', value: pending },
+          { label: 'Revenue', value: `${totalRevenue.toFixed(2)}€` },
         ].map(s => (
           <div key={s.label} className="rounded-2xl p-4 text-center border bg-white" style={{ borderColor: 'rgba(44,31,14,0.1)' }}>
-            <span className="font-display text-4xl block">{s.value}</span>
+            <span className="font-display text-3xl md:text-4xl block">{s.value}</span>
             <span className="text-xs uppercase tracking-wider font-semibold block mt-1" style={{ color: 'var(--char-soft)' }}>{s.label}</span>
           </div>
         ))}
@@ -161,6 +170,7 @@ export default function AdminPage() {
           const nextLabel = order.status === 'pending' ? 'Mark Preparing' : order.status === 'preparing' ? 'Mark Delivered' : null
           
           const itemsList = (order as any).items || [{ name: (order as any).item || 'Tuna-mayo onigiri', quantity: order.quantity, emoji: '🍙' }]
+          const orderTotal = getOrderTotal(order)
 
           return (
             <div
@@ -179,7 +189,7 @@ export default function AdminPage() {
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between mb-1">
-                  <p className="font-semibold text-base">{order.name}</p>
+                  <p className="font-semibold text-base">{order.name} <span className="text-xs font-bold px-2 py-0.5 rounded-md ml-2" style={{ background: 'var(--cream)', color: 'var(--toast-dark)' }}>{orderTotal.toFixed(2)}€</span></p>
                   <span className="text-xs" style={{ color: 'var(--char-soft)' }}>{formatTime(order.created_at)}</span>
                 </div>
 

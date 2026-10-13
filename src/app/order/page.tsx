@@ -69,7 +69,7 @@ function OrderForm({ tableNum }: OrderFormProps) {
           name: name.trim(), 
           table_num: tableNum, 
           quantity: totalItemsCount,
-          items: cart.map(i => ({ name: i.product.name, quantity: i.quantity, emoji: i.product.emoji }))
+          items: cart.map(i => ({ name: i.product.name, quantity: i.quantity, emoji: i.product.emoji, price: i.product.price }))
         }) 
       
       if (dbErr) { 
@@ -106,8 +106,6 @@ function OrderForm({ tableNum }: OrderFormProps) {
 
   return ( 
     <div className="max-w-md md:max-w-4xl mx-auto px-4 py-6 md:py-[5vh] pb-24"> 
-      
-      {/* Header */} 
       <div className="flex flex-row justify-between w-full mb-8 mt-4 md:mb-[5vh] md:mt-[5vh] md:items-center">
         <div className="inline-flex h-fit whitespace-nowrap shrink-0 items-center order-2 gap-2 px-4 py-2 rounded-full text-base font-semibold" 
           style={{ background: 'var(--toast-light)', color: 'var(--toast-dark)', border: '1px solid rgba(200,136,42,0.3)' }}> 
@@ -121,8 +119,6 @@ function OrderForm({ tableNum }: OrderFormProps) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-        
-        {/* Products list */} 
         <div className="flex flex-col gap-4">
           <h2 className="font-display text-xl">Menu</h2>
           {PRODUCTS.map(product => {
@@ -163,7 +159,6 @@ function OrderForm({ tableNum }: OrderFormProps) {
           })}
         </div> 
 
-        {/* Cart & Checkout */} 
         <div className="w-full text-left rounded-2xl p-6 border bg-white sticky top-6" style={{ borderColor: 'rgba(44,31,14,0.1)', boxShadow: '0 4px 16px rgba(44,31,14,0.06)' }}>
           <h2 className="font-display text-2xl mb-4">Your Cart</h2>
 
@@ -215,7 +210,6 @@ function OrderForm({ tableNum }: OrderFormProps) {
             {loading ? 'Placing order…' : `Place Order (${totalPrice.toFixed(2)}€)`} 
           </button> 
         </div>
-
       </div> 
     </div> 
   ) 
