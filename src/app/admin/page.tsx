@@ -53,7 +53,6 @@ export default function AdminPage() {
         const o = payload.new as Order
         setOrders(prev => prev.map(x => x.id === o.id ? o : x))
       })
-      // Listen for DELETES so the UI reflects cleared orders immediately in realtime
       .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'orders' }, payload => {
         const oldId = payload.old.id
         setOrders(prev => prev.filter(x => x.id !== oldId))
@@ -72,7 +71,6 @@ export default function AdminPage() {
     await supabase.from('orders').update({ archived: !order.archived }).eq('id', order.id)
   }
 
-  // New function to handle mass deletion of delivered orders
   async function deleteDeliveredOrders() {
     const deliveredCount = orders.filter(o => o.status === 'delivered').length
     if (deliveredCount === 0) return
@@ -87,7 +85,6 @@ export default function AdminPage() {
         showToast('❌ Error deleting orders')
       } else {
         showToast(`🗑️ Cleared ${deliveredCount} delivered order(s)`)
-        // Fallback UI update if realtime takes a second to sync
         setOrders(prev => prev.filter(o => o.status !== 'delivered'))
       }
     }
@@ -96,7 +93,7 @@ export default function AdminPage() {
   const visible = orders.filter(o => filter === 'all' || o.status === filter)
   const pending = orders.filter(o => o.status === 'pending').length
   const deliveredTotal = orders.filter(o => o.status === 'delivered').length
-  const totalCroques = orders.reduce((s, o) => s + o.quantity, 0)
+  const totalItems = orders.reduce((s, o) => s + o.quantity, 0)
 
   function formatTime(iso: string) {
     return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -117,8 +114,8 @@ export default function AdminPage() {
       <div className="grid grid-cols-3 gap-3 mb-6">
         {[
           { label: 'Orders',  value: orders.length },
-          { label: 'Onigiris', value: totalCroques   },
-          { label: 'Pending', value: pending         },
+          { label: 'Articles', value: totalItems },
+          { label: 'Pending', value: pending },
         ].map(s => (
           <div key={s.label} className="rounded-2xl p-4 text-center border" style={{ background: 'white', borderColor: 'rgba(44,31,14,0.1)' }}>
             <span className="font-display text-4xl block">{s.value}</span>
@@ -145,7 +142,6 @@ export default function AdminPage() {
           ))}
         </div>
 
-        {/* The new Delete Delivered Action Button */}
         {deliveredTotal > 0 && (
           <button
             onClick={deleteDeliveredOrders}
@@ -178,6 +174,10 @@ export default function AdminPage() {
           const st = ORDER_STATUS_KEY(order)
           const style = STATUS_STYLES[st]
           const nextLabel = order.status === 'pending' ? 'Mark Preparing' : order.status === 'preparing' ? 'Mark Delivered' : null
+          
+          // Récupère l'article (si stocké dans order.item, sinon valeur par défaut "Onigiri")
+          const orderedItem = (order as any).item || 'Onigiri'
+
           return (
             <div
               key={order.id}
@@ -199,7 +199,7 @@ export default function AdminPage() {
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-base truncate">{order.name}</p>
                 <p className="text-sm" style={{ color: 'var(--char-soft)' }}>
-                  <strong style={{ color: 'var(--char-mid)' }}>{order.quantity} croque{order.quantity > 1 ? 's' : ''}</strong>
+                  <strong style={{ color: 'var(--char-mid)' }}>{order.quantity} × {orderedItem}</strong>
                   {' · '}{formatTime(order.created_at)}
                 </p>
               </div>
