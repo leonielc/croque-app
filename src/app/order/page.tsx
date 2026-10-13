@@ -156,7 +156,7 @@ function OrderForm({ tableNum }: OrderFormProps) {
               cursor: loading ? 'not-allowed' : 'pointer', 
             }} 
           > 
-            {loading ? 'Placing order…' : '🧀 Place Order'} 
+            {loading ? 'Placing order…' : '🍚 Place Order'} 
           </button> 
         </div>
 
