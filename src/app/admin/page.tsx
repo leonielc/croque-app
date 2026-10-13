@@ -47,7 +47,7 @@ export default function AdminPage() {
         const o = payload.new as Order
         setOrders(prev => [o, ...prev])
         playBeep()
-        showToast(`🔔 Nouvelle commande de ${o.name} (Table ${o.table_num})`)
+        showToast(`🔔 New order from ${o.name} — Table ${o.table_num}`)
       })
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders' }, payload => {
         const o = payload.new as Order
@@ -75,12 +75,12 @@ export default function AdminPage() {
     const deliveredCount = orders.filter(o => o.status === 'delivered').length
     if (deliveredCount === 0) return
 
-    if (confirm(`Supprimer définitivement les ${deliveredCount} commandes livrées ?`)) {
+    if (confirm(`Are you sure you want to permanently delete all ${deliveredCount} delivered order(s)?`)) {
       const { error } = await supabase.from('orders').delete().eq('status', 'delivered')
       if (error) {
-        showToast('❌ Erreur lors de la suppression')
+        showToast('❌ Error deleting orders')
       } else {
-        showToast(`🗑️ ${deliveredCount} commandes nettoyées`)
+        showToast(`🗑️ Cleared ${deliveredCount} delivered order(s)`)
         setOrders(prev => prev.filter(o => o.status !== 'delivered'))
       }
     }
@@ -107,9 +107,9 @@ export default function AdminPage() {
 
       <div className="grid grid-cols-3 gap-3 mb-6">
         {[
-          { label: 'Commandes', value: orders.length },
-          { label: 'Articles',  value: totalArticles },
-          { label: 'En attente', value: pending },
+          { label: 'Orders',  value: orders.length },
+          { label: 'Items',   value: totalArticles },
+          { label: 'Pending', value: pending },
         ].map(s => (
           <div key={s.label} className="rounded-2xl p-4 text-center border bg-white" style={{ borderColor: 'rgba(44,31,14,0.1)' }}>
             <span className="font-display text-4xl block">{s.value}</span>
@@ -140,28 +140,27 @@ export default function AdminPage() {
             className="px-4 py-2 rounded-xl text-sm font-semibold transition-all border cursor-pointer"
             style={{ background: '#FDF2F2', borderColor: '#F87171', color: '#DC2626' }}
           >
-            🗑️ Effacer livrées ({deliveredTotal})
+            🗑️ Clear Delivered ({deliveredTotal})
           </button>
         )}
       </div>
 
       <div className="flex flex-col gap-3">
-        {loading && <p className="text-center py-12" style={{ color: 'var(--char-soft)' }}>Chargement…</p>}
+        {loading && <p className="text-center py-12" style={{ color: 'var(--char-soft)' }}>Loading orders…</p>}
 
         {!loading && visible.length === 0 && (
           <div className="text-center py-16" style={{ color: 'var(--char-soft)' }}>
             <div className="text-5xl mb-4 opacity-40">🍽️</div>
-            <p className="text-base">Aucune commande pour ce filtre.</p>
+            <p className="text-base">{orders.length === 0 ? 'No orders yet — scanning starts soon!' : 'No orders in this filter.'}</p>
           </div>
         )}
 
         {visible.map(order => {
           const st = order.archived ? 'archived' : order.status
           const style = STATUS_STYLES[st]
-          const nextLabel = order.status === 'pending' ? 'Marquer Préparation' : order.status === 'preparing' ? 'Marquer Livré' : null
+          const nextLabel = order.status === 'pending' ? 'Mark Preparing' : order.status === 'preparing' ? 'Mark Delivered' : null
           
-          // Récupération de la liste des items (panier) ou repli sur l'ancien format
-          const itemsList = (order as any).items || [{ name: (order as any).item || 'Onigiri', quantity: order.quantity, emoji: '🍙' }]
+          const itemsList = (order as any).items || [{ name: (order as any).item || 'Tuna-mayo onigiri', quantity: order.quantity, emoji: '🍙' }]
 
           return (
             <div
@@ -184,7 +183,6 @@ export default function AdminPage() {
                   <span className="text-xs" style={{ color: 'var(--char-soft)' }}>{formatTime(order.created_at)}</span>
                 </div>
 
-                {/* Affichage des articles du panier */}
                 <div className="flex flex-col gap-1 my-2">
                   {itemsList.map((i: any, idx: number) => (
                     <div key={idx} className="text-sm font-medium" style={{ color: 'var(--char-mid)' }}>
@@ -211,7 +209,7 @@ export default function AdminPage() {
                   onClick={() => toggleArchive(order)}
                   className="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer"
                   style={{ background: order.archived ? '#EBF5EF' : 'var(--cream)', borderColor: order.archived ? '#2E7D5E' : 'rgba(44,31,14,0.15)', color: order.archived ? '#2E7D5E' : 'var(--char-soft)' }}
-                >{order.archived ? 'Restaurer' : 'Archiver'}</button>
+                >{order.archived ? 'Restore' : 'Archive'}</button>
               </div>
             </div>
           )
@@ -223,7 +221,7 @@ export default function AdminPage() {
           onClick={async () => { await fetch('/api/auth/logout', { method: 'POST' }); window.location.href = '/login' }}
           className="text-sm px-4 py-2 rounded-xl border transition-all cursor-pointer"
           style={{ color: 'var(--char-soft)', borderColor: 'rgba(44,31,14,0.15)', background: 'white' }}
-        >Se déconnecter</button>
+        >Sign out</button>
       </div>
     </div>
   )
