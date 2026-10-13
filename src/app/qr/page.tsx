@@ -27,6 +27,7 @@ export default function QRPage() {
       const item = document.createElement('div')
       item.style.cssText = 'background:white;border-radius:16px;border:1px solid rgba(44,31,14,0.1);padding:16px 12px;text-align:center;box-shadow:0 2px 8px rgba(44,31,14,0.06);'
       const canvas = document.createElement('div')
+      canvas.style.cssText = 'display:flex;justify-content:center;'
       item.appendChild(canvas)
       const tagline = document.createElement('p')
       tagline.textContent = '🍙 Order your onigiris here!'
