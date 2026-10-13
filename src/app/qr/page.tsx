@@ -5,7 +5,7 @@ import { useState, useRef, useEffect } from 'react'
 declare global { interface Window { QRCode: any } }
 
 export default function QRPage() {
-  const [baseUrl, setBaseUrl] = useState('https://your-app.vercel.app/order')
+  const [baseUrl, setBaseUrl] = useState('https://food-mahjong.vercel.app/order')
   const [from, setFrom]       = useState(1)
   const [to,   setTo]         = useState(8)
   const [generated, setGenerated] = useState(false)
