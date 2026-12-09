@@ -1,4 +1,4 @@
-# 🍙 Onigiriichi — Table Ordering App
+# Croque App — Table Ordering App
 
 A mobile-first ordering system for food at mahjong events.
 
@@ -60,7 +60,7 @@ PNG files appear in `qr-codes/`. Print and laminate for each table.
 - **Supabase** (PostgreSQL + Realtime)
 - **Tailwind CSS**
 - **Vercel** (hosting)
-- 
+
 ## License
 This project is licensed under the [GNU General Public License v3.0](LICENSE).
 
