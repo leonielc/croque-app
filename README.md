@@ -62,7 +62,7 @@ PNG files appear in `qr-codes/`. Print and laminate for each table.
 - **Vercel** (hosting)
 - 
 ## License
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [GNU General Public License v3.0](LICENSE).
 
 <p align="right" style="font-style:italic;">
 Made with Claude Sonnet
