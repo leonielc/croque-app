@@ -60,6 +60,9 @@ PNG files appear in `qr-codes/`. Print and laminate for each table.
 - **Supabase** (PostgreSQL + Realtime)
 - **Tailwind CSS**
 - **Vercel** (hosting)
+- 
+## License
+This project is licensed under the [MIT License](LICENSE).
 
 <p align="right" style="font-style:italic;">
 Made with Claude Sonnet
